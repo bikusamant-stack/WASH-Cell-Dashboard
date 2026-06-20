@@ -1,0 +1,501 @@
+html,
+body{
+    margin:0 !important;
+    padding:0 !important;
+}
+
+#summary{
+    margin:0 !important;
+    padding:0 !important;
+}
+
+.header{
+    margin-top:0 !important;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:#f4f7fb;
+    color:#333;
+}
+
+/* ==========================
+   SIDEBAR
+========================== */
+
+.sidebar{
+
+    position:fixed;
+    left:0;
+    top:0;
+
+    width:280px;
+    height:100vh;
+
+    background:linear-gradient(
+        180deg,
+        #0f766e,
+        #155e75
+    );
+
+    color:white;
+
+    padding:5px 20px 20px 20px;
+
+    overflow-y:auto;
+
+    box-shadow:
+        5px 0 20px rgba(0,0,0,.15);
+
+}
+
+.sidebar h2{
+
+    text-align:center;
+
+    margin-top:0;
+    margin-bottom:20px;
+
+    line-height:1.4;
+
+    font-size:24px;
+
+}
+
+.sidebar button{
+
+    width:100%;
+
+    padding:14px;
+
+    margin-bottom:12px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:
+        rgba(255,255,255,.12);
+
+    color:white;
+
+    cursor:pointer;
+
+    text-align:left;
+
+    font-size:15px;
+
+    transition:.3s;
+
+}
+
+.sidebar button:hover{
+
+    background:#14b8a6;
+
+    transform:
+        translateX(5px);
+
+}
+
+/* ==========================
+   MAIN
+========================== */
+
+.main{
+
+    margin-left:280px;
+    min-height:100vh;
+
+    margin-top:0 !important;
+    padding-top:0 !important;
+
+}
+
+/* ==========================
+   HEADER
+========================== */
+
+.header{
+
+    margin:0 !important;
+    padding:20px 30px 30px 30px;
+
+    background:linear-gradient(
+        135deg,
+        #1565c0,
+        #0d47a1
+    );
+
+    color:white;
+
+}
+
+.header h1{
+
+    margin:0 0 10px 0;
+
+    font-size:38px;
+
+    font-weight:700;
+
+}
+
+.header h3{
+
+    margin:0;
+
+    font-size:18px;
+
+    font-weight:500;
+
+    opacity:.95;
+
+}
+
+/* ==========================
+   FILTERS
+========================== */
+
+.filters{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+    padding:25px;
+
+    flex-wrap:wrap;
+
+}
+
+.filters label{
+
+    font-weight:600;
+
+}
+
+.filters select{
+
+    width:240px;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    border:1px solid #ddd;
+
+    background:white;
+
+}
+
+.filters button{
+
+    padding:12px 24px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#1565c0;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+}
+
+.filters button:hover{
+
+    background:#0d47a1;
+
+}
+
+/* ==========================
+   KPI CARDS
+========================== */
+
+.kpis{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(250px,1fr)
+        );
+
+    gap:20px;
+
+    padding:20px;
+
+}
+
+.card{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:18px;
+
+    border-left:
+        6px solid #14b8a6;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:
+        translateY(-5px);
+
+}
+
+.card h3{
+
+    color:#666;
+
+    margin-bottom:15px;
+
+    font-size:18px;
+
+}
+
+.value{
+
+    font-size:42px;
+
+    font-weight:700;
+
+    color:#0f766e;
+
+}
+
+/* ==========================
+   SCORE COLORS
+========================== */
+
+.score-good{
+
+    color:#2e7d32;
+
+}
+
+.score-average{
+
+    color:#f57c00;
+
+}
+
+.score-poor{
+
+    color:#d32f2f;
+
+}
+
+/* ==========================
+   CHARTS
+========================== */
+
+.charts-row{
+
+    display:grid;
+
+    grid-template-columns:
+        2fr 1fr 1fr;
+
+    gap:20px;
+
+    padding:20px;
+
+}
+
+.chart-card{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:20px;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.08);
+
+}
+
+.chart-card h3{
+
+    margin-bottom:20px;
+
+    color:#444;
+
+}
+
+canvas{
+
+    width:100% !important;
+
+    height:420px !important;
+
+}
+
+/* ==========================
+   TABLES
+========================== */
+
+.table-container{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:18px;
+
+    margin:20px;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.08);
+
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+table th{
+
+    background:#1565c0;
+
+    color:white;
+
+    padding:12px;
+
+}
+
+table td{
+
+    padding:10px;
+
+    border-bottom:1px solid #ddd;
+
+}
+
+/* ==========================
+   SECTIONS
+========================== */
+
+#training,
+#governance,
+#service,
+#odf,
+#outcomes,
+#feedback{
+
+    padding:25px;
+
+}
+
+#training h2,
+#governance h2,
+#service h2,
+#odf h2,
+#outcomes h2,
+#feedback h2{
+
+    margin-bottom:20px;
+
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+.footer{
+
+    background:white;
+
+    text-align:center;
+
+    padding:20px;
+
+    color:#666;
+
+    margin-top:20px;
+
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media(max-width:768px){
+
+    .sidebar{
+
+        width:100%;
+
+        height:auto;
+
+        position:relative;
+
+    }
+
+    .main{
+
+        margin-left:0;
+
+    }
+
+    .header h1{
+
+        font-size:28px;
+
+    }
+
+    .filters{
+
+        flex-direction:column;
+
+        align-items:stretch;
+
+    }
+
+    .filters select{
+
+        width:100%;
+
+    }
+
+    .kpis{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .charts-row{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+

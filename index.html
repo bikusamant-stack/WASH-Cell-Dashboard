@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+WASH Cell Assessment Dashboard
+</title>
+
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body style="margin:0;padding:0;">
+
+<div class="sidebar">
+
+    <h2>
+        🚰 WASH Cell<br>
+        Dashboard
+    </h2>
+
+    <hr style="
+        border:none;
+        height:1px;
+        background:rgba(255,255,255,.3);
+        margin-bottom:20px;">
+
+    <button onclick="showSection('summary')">
+        🏠 Executive Summary
+    </button>
+
+    <button onclick="showSection('training')">
+        🎓 Training Effectiveness
+    </button>
+
+    <button onclick="showSection('governance')">
+        🏛 Governance
+    </button>
+
+    <button onclick="showSection('service')">
+        🚰 Service Delivery
+    </button>
+
+    <button onclick="showSection('odf')">
+        🌱 ODF Sustainability
+    </button>
+
+    <button onclick="showSection('outcomes')">
+        📈 Outcomes
+    </button>
+
+    <button onclick="showSection('feedback')">
+        💬 Training Feedback
+    </button>
+
+</div>
+
+<div class="main">
+
+    <!-- SUMMARY SECTION -->
+
+    <div id="summary">
+
+        <div class="header">
+
+            <h1>
+                WASH Cell Assessment Dashboard
+            </h1>
+
+            <h3>
+                SIRD&PR Odisha | UNICEF
+            </h3>
+
+        </div>
+
+        <div class="filters">
+
+            <label>District</label>
+
+            <select id="districtFilter">
+                <option value="">
+                    All Districts
+                </option>
+            </select>
+
+            <label>Gender</label>
+
+            <select id="genderFilter">
+                <option value="">
+                    All Gender
+                </option>
+            </select>
+
+            <button onclick="loadDashboard()">
+                🔍 Apply Filter
+            </button>
+
+            <button onclick="resetFilters()">
+                🔄 Reset
+            </button>
+
+        </div>
+
+        <!-- KPI CARDS -->
+
+<!-- KPI CARDS -->
+
+<div class="kpis">
+
+    <div class="card">
+        <h3>👥 Total Respondents</h3>
+        <div class="value" id="totalRespondents">0</div>
+    </div>
+
+    <div class="card">
+        <h3>🗺️ Districts Covered</h3>
+        <div class="value" id="districtsCovered">0</div>
+    </div>
+
+    <div class="card">
+        <h3>🏘️ GPs Covered</h3>
+        <div class="value" id="gpsCovered">0</div>
+    </div>
+
+    <div class="card">
+        <h3>👨 Male Respondents</h3>
+        <div class="value" id="maleRespondents">0</div>
+    </div>
+
+    <div class="card">
+        <h3>👩 Female Respondents</h3>
+        <div class="value" id="femaleRespondents">0</div>
+    </div>
+
+    <div class="card">
+        <h3>🎓 Trained Respondents</h3>
+        <div class="value" id="trainedRespondents">0</div>
+    </div>
+
+</div>
+
+<!-- SCORE CARDS -->
+
+<div class="kpis">
+
+    <div class="card">
+        <h3>📚 Training Score</h3>
+        <div class="value" id="trainingScore">0%</div>
+    </div>
+
+    <div class="card">
+        <h3>🏛 Governance Score</h3>
+        <div class="value" id="governanceScore">0%</div>
+    </div>
+
+    <div class="card">
+        <h3>🚰 Service Delivery Score</h3>
+        <div class="value" id="serviceDeliveryScore">0%</div>
+    </div>
+
+    <div class="card">
+        <h3>📈 Outcome Score</h3>
+        <div class="value" id="outcomeScore">0%</div>
+    </div>
+
+</div>
+
+<!-- CHARTS -->
+
+<div class="charts-row">
+
+    <div class="chart-card">
+
+        <h3>
+            📊 District-wise Respondents
+        </h3>
+
+        <canvas id="districtChart"></canvas>
+
+    </div>
+
+    <div class="chart-card">
+
+        <h3>
+            👨‍👩‍👧 Gender Distribution
+        </h3>
+
+        <canvas id="genderChart"></canvas>
+
+    </div>
+
+    <div class="chart-card">
+
+        <h3>
+            🎓 Training Coverage
+        </h3>
+
+        <canvas id="trainingChart"></canvas>
+
+    </div>
+
+
+</div>
+
+</div>
+
+<!-- TRAINING -->
+
+<div id="training" style="display:none;padding:20px;">
+
+    <h2>🎓 Training Effectiveness</h2>
+
+    <div class="card">
+        Training effectiveness indicators and charts.
+    </div>
+
+</div>
+
+<!-- GOVERNANCE -->
+
+<div id="governance" style="display:none;padding:20px;">
+
+    <h2>🏛 Governance</h2>
+
+    <div class="card">
+        Governance indicators and charts.
+    </div>
+
+</div>
+
+<!-- SERVICE -->
+
+<div id="service" style="display:none;padding:20px;">
+
+    <h2>🚰 Service Delivery</h2>
+
+    <div class="card">
+        Service delivery indicators and charts.
+    </div>
+
+</div>
+
+<!-- ODF -->
+
+<div id="odf" style="display:none;padding:20px;">
+
+    <h2>🌱 ODF Sustainability</h2>
+
+    <div class="card">
+        ODF Sustainability indicators and charts.
+    </div>
+
+</div>
+
+<!-- OUTCOMES -->
+
+<div id="outcomes" style="display:none;padding:20px;">
+
+    <h2>📈 Outcomes</h2>
+
+    <div class="card">
+        Outcome indicators and charts.
+    </div>
+
+</div>
+
+<!-- FEEDBACK -->
+
+<div id="feedback" style="display:none;padding:20px;">
+
+    <h2>💬 Training Feedback</h2>
+
+    <div class="card">
+        Feedback analysis and charts.
+    </div>
+
+</div>
+
+<footer class="footer">
+
+    Developed for WASH Cell Assessment Dashboard |
+    SIRD&PR Odisha & UNICEF
+
+</footer>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
